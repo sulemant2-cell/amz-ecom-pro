@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script>
+(function(){
+ const key='amz_ad_consent_v1'; let active=false, choice=null;
+ try{choice=localStorage.getItem(key)}catch(e){}
+ function start(){if(active)return;active=true;
+ !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+ window.oaiq("init",{pixelId:"TWT34BTCE7yVNwp29yLpeN",debug:false});
+ }
+ if(choice==='yes')start();
+ window.amzTrackLead=function(){if(choice==='yes'&&active&&typeof window.oaiq==='function'){try{window.oaiq("measure","lead_created",{type:"customer_action"});}catch(e){}}};
+ document.addEventListener('DOMContentLoaded',function(){
+ const panel=document.createElement('section');panel.id='amz-cookie-panel';panel.setAttribute('aria-label','Advertising cookie preferences');panel.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;background:#101D42;color:white;padding:20px;border-radius:12px;box-shadow:0 6px 28px #0004;z-index:2147483646;font:14px/1.5 Arial,sans-serif;box-sizing:border-box';
+ panel.innerHTML='<strong style="font-size:16px">Cookie preferences</strong><p style="margin:8px 0 14px;color:white">We use optional advertising tracking to measure enquiries from ChatGPT ads. You can accept or reject it. <a href="/privacy-policy/" style="color:#EAF1F8;text-decoration:underline">Privacy policy</a></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" data-choice="no" style="background:white;color:#101D42;border:1px solid white;padding:10px 15px;border-radius:6px;cursor:pointer">Reject optional</button><button type="button" data-choice="yes" style="background:white;color:#101D42;border:1px solid white;padding:10px 15px;border-radius:6px;cursor:pointer">Accept optional</button></div>';
+ panel.hidden=choice==='yes'||choice==='no';document.body.appendChild(panel);
+ panel.addEventListener('click',function(e){const next=e.target.getAttribute('data-choice');if(!next)return;const wasActive=active;choice=next;try{localStorage.setItem(key,next)}catch(err){}panel.hidden=true;if(next==='yes')start();else if(wasActive)location.reload();});
+ const settings=document.createElement('button');settings.type='button';settings.textContent='Cookie preferences';settings.style.cssText='background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;margin:8px';settings.onclick=function(){panel.hidden=false;panel.querySelector('button').focus()};
+ (document.querySelector('footer')||document.body).appendChild(settings);
+ });
+})();
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy Policy | AMZ Ecom Pro</title>
 <meta name="description" content="How AMZ Ecom Pro collects, uses and protects personal information.">
@@ -21,7 +40,7 @@ footer a{color:white}
 </head>
 <body>
 <header><a class="logo" href="/">AMZ <span>Ecom Pro.</span></a></header>
-<section class="hero"><div class="wrap"><h1>Privacy Policy</h1><p>How we handle your information when you contact us or enquire about our services.</p><p><strong>Last updated:</strong> 22 November 2026</p></div></section>
+<section class="hero"><div class="wrap"><h1>Privacy Policy</h1><p>How we handle your information when you contact us or enquire about our services.</p><p><strong>Last updated:</strong> 5 December 2026</p></div></section>
 <main class="wrap">
 
 <h2>1. Who we are</h2>
@@ -49,7 +68,7 @@ footer a{color:white}
 <p>Depending on the circumstances, you may have rights to access, correct or erase your information; restrict or object to processing; receive portable data; and withdraw consent where processing relies on consent. Contact <a href="mailto:admin@amzecompro.co.uk">admin@amzecompro.co.uk</a> to make a request.</p>
 <p>You may also complain to the UK Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
 <h2>11. Cookies and analytics</h2>
-<p>Our website may use essential technologies to function. If non-essential analytics or advertising cookies are enabled, we will provide appropriate information and consent choices where required. Our use of any non-essential cookies will be reviewed and disclosed as appropriate.</p>
+<p>Our website may use essential technologies to function. If non-essential analytics or advertising cookies are enabled, we will provide appropriate information and consent choices where required. With your consent, we load the OpenAI advertising pixel to measure advertising effectiveness and successful consultation enquiries. This may involve device, browser, page URL and advertising attribution information being processed by OpenAI. We do not explicitly send your enquiry form fields to the pixel. You can reject optional tracking or change your choice using Cookie preferences in the footer. Rejecting tracking does not prevent you from submitting an enquiry. See <a href="https://openai.com/policies/privacy-policy/">OpenAI’s privacy policy</a> for further information.</p>
 <h2>12. Changes to this policy</h2>
 <p>We may update this notice to reflect changes in our services or legal obligations. The latest version will appear on this page with an updated date.</p>
 </main>

@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta content="website" property="og:type"/>
+<html lang="en"><head><script>
+(function(){
+ const key='amz_ad_consent_v1'; let active=false, choice=null;
+ try{choice=localStorage.getItem(key)}catch(e){}
+ function start(){if(active)return;active=true;
+ !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+ window.oaiq("init",{pixelId:"TWT34BTCE7yVNwp29yLpeN",debug:false});
+ }
+ if(choice==='yes')start();
+ window.amzTrackLead=function(){if(choice==='yes'&&active&&typeof window.oaiq==='function'){try{window.oaiq("measure","lead_created",{type:"customer_action"});}catch(e){}}};
+ document.addEventListener('DOMContentLoaded',function(){
+ const panel=document.createElement('section');panel.id='amz-cookie-panel';panel.setAttribute('aria-label','Advertising cookie preferences');panel.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;background:#101D42;color:white;padding:20px;border-radius:12px;box-shadow:0 6px 28px #0004;z-index:2147483646;font:14px/1.5 Arial,sans-serif;box-sizing:border-box';
+ panel.innerHTML='<strong style="font-size:16px">Cookie preferences</strong><p style="margin:8px 0 14px;color:white">We use optional advertising tracking to measure enquiries from ChatGPT ads. You can accept or reject it. <a href="/privacy-policy/" style="color:#EAF1F8;text-decoration:underline">Privacy policy</a></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" data-choice="no" style="background:white;color:#101D42;border:1px solid white;padding:10px 15px;border-radius:6px;cursor:pointer">Reject optional</button><button type="button" data-choice="yes" style="background:white;color:#101D42;border:1px solid white;padding:10px 15px;border-radius:6px;cursor:pointer">Accept optional</button></div>';
+ panel.hidden=choice==='yes'||choice==='no';document.body.appendChild(panel);
+ panel.addEventListener('click',function(e){const next=e.target.getAttribute('data-choice');if(!next)return;const wasActive=active;choice=next;try{localStorage.setItem(key,next)}catch(err){}panel.hidden=true;if(next==='yes')start();else if(wasActive)location.reload();});
+ const settings=document.createElement('button');settings.type='button';settings.textContent='Cookie preferences';settings.style.cssText='background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;margin:8px';settings.onclick=function(){panel.hidden=false;panel.querySelector('button').focus()};
+ (document.querySelector('footer')||document.body).appendChild(settings);
+ });
+})();
+</script><meta content="website" property="og:type"/>
 <meta content="https://amzecompro.co.uk/" property="og:url"/>
 <meta content="AMZ Ecom Pro | Independent E-Commerce Management Agency" property="og:title"/>
 <meta content="Independent E-Commerce Management Agency | UK · USA · UAE" property="og:description"/>
@@ -323,6 +342,7 @@ document.querySelector('#enquiry').addEventListener('submit',async e=>{
     const response=await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(form)});
     const result=await response.json();
     if(!response.ok||!result.success)throw new Error(result.message||'Submission failed');
+    if(typeof window.amzTrackLead==='function')window.amzTrackLead();
     form.reset();status.textContent='Thank you for your enquiry. Our team will be in touch shortly.';
   } catch(err) {
     status.textContent='We could not submit your enquiry. Please try again or email admin@amzecompro.co.uk.';
